@@ -12,7 +12,6 @@ import (
 	"github.com/gofiber/fiber/v3/middleware/favicon"
 	"github.com/gofiber/fiber/v3/middleware/logger"
 	"github.com/gofiber/fiber/v3/middleware/responsetime"
-	"github.com/gofiber/fiber/v3/middleware/static"
 	"github.com/gofiber/template/jet/v3"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/senither/dalamud-plugin-listing/http/middleware"
@@ -29,7 +28,7 @@ func SetupServer() {
 
 	app = createFiberApp()
 
-	app.Get("/assets/*", static.New("./assets"))
+	app.Get("/assets/*", routes.ServeAssets)
 	app.Get("/metrics", promhttp.Handler())
 
 	app.Post("/webhook/github-release", routes.GitHubReleaseWebhook)
